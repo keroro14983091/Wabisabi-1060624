@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元鈞 WABI SABI 社區規約修訂案 — 手機PDF版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────── */
+    :root {
+      --bg:         #F8F5F0;
+      --text:       #2D312E;
+      --primary:    #3B4D3C;
+      --secondary:  #9C8262;
+      --card:       #FFFFFF;
+      --border:     #E8E3DA;
+      --hl-bg:      #F4EFEB;
+      --red:        #B05B4C;
+      --green:      #4E7C59;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── Screen: Page Preview ───────────────────────────────── */
+    .page-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px;
+      gap: 30px;
+    }
+
+    /* Print button bar */
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      width: 100%;
+      max-width: 420px;
+      background: var(--primary);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    }
+    .print-bar span {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .print-btn {
+      background: var(--secondary);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .print-btn:hover { background: #7d6849; }
+
+    /* ─── Each "page" card ───────────────────────────────────── */
+    .page {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px 26px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* ── Cover page ────────────────────────────────────────── */
+    .page.cover {
+      background: linear-gradient(160deg, #3B4D3C 0%, #2A382B 100%);
+      border: none;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 30px;
+    }
+    .cover h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      max-width: 340px;
+    }
+    .cover .cover-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--secondary);
+      letter-spacing: 0.5px;
+    }
+    .cover .cover-meta {
+      font-size: 0.78rem;
+      color: #BAC2BC;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 14px;
+      margin-top: 4px;
+      width: 80%;
+    }
+
+    /* ── Page Header ───────────────────────────────────────── */
+    .page-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--hl-bg);
+    }
+    .page-category {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .page-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    /* ── Alert / Callout ───────────────────────────────────── */
+    .alert {
+      background: #F3F6F4;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .alert.important {
+      background: #FCF5F5;
+      border-left-color: var(--red);
+    }
+    .alert-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .alert.important .alert-title { color: var(--red); }
+    .alert-desc {
+      font-size: 0.8rem;
+      color: #4C524E;
+      line-height: 1.6;
+    }
+
+    /* ── Highlight cards grid ──────────────────────────────── */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hl-card {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+    }
+    .hl-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hl-card ul {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: #4C524E;
+    }
+    .hl-card li { margin-bottom: 6px; }
+
+    /* ── Comparison Cards (replacing tables) ───────────────── */
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .compare-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .compare-label {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.5px;
+    }
+    .compare-before,
+    .compare-after {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+    .compare-before {
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-after {
+      background: #F3F7F4;
+    }
+    .row-tag {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .compare-before .row-tag { color: #888; }
+    .compare-before .row-tag::before { content: "❌ 修改前"; }
+    .compare-after  .row-tag { color: var(--green); }
+    .compare-after  .row-tag::before { content: "✅ 修改後"; }
+    del { color: #aaa; text-decoration: line-through; }
+    strong { color: inherit; }
+    .after-text { color: var(--green); font-weight: 700; }
+    .deleted-note {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ── Page number footer ────────────────────────────────── */
+    .page-num {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-top: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* ─── PRINT STYLES ────────────────────────────────────── */
+    @media print {
+      @page {
+        size: 100mm 177mm;
+        margin: 6mm 5mm;
+      }
+
+      body { background: #fff !important; }
+
+      .print-bar { display: none !important; }
+
+      .page-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+
+      .page {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 8mm 7mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+      }
+
+      .page.cover {
+        min-height: 0 !important;
+        padding: 12mm 8mm !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .compare-item { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Print Bar (screen only) -->
+
+
+  <!-- P1 · COVER -->
+  <div class="page cover">
+    <div class="cover-badge">06/24 管理委員會例會決議通過</div>
+    <h1>元鈞 WABI SABI<br>社區各項管理辦法<br>修訂案</h1>
+    <p class="cover-sub">條文對照說明報告</p>
+    <p class="cover-meta">元鈞 Wabi Sabi 社區管理委員會<br>民國 114 年 6 月 24 日修訂通過</p>
+    <div class="page-num" style="color:#BAC2BC">01 / 11</div>
+  </div>
+
+  <!-- P2 · 修訂背景與核心方針 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">修訂總說明</div>
+      <div class="page-title">修訂背景與兩大核心方針</div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-title">💡 為什麼要修改管理辦法？</div>
+      <div class="alert-desc">
+        使社區規章更符合現行法律實務規範（去罰款化）、簡化行政財務流程、並完善公設包場規範。
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="hl-card">
+        <h3>核心方針 1：全面去「罰款」字眼</h3>
+        <ul>
+          <li>管委會不具行政機關罰款權，舊規約在訴訟催討上易生爭議。</li>
+          <li><strong>本次修訂：</strong>統一正名為民法契約精神的<span class="after-text">「懲罰性違約金」</span>，強化法律執行力。</li>
+        </ul>
+      </div>
+      <div class="hl-card">
+        <h3>核心方針 2：違約金與賠償金「直接併單」</h3>
+        <ul>
+          <li>以往違規費用需至櫃台現金繳納，易生安全與核帳糾紛。</li>
+          <li><strong>本次修訂：</strong>所有違約金、賠償費用一律<span class="after-text">併入下一期管理費單</span>合併收繳，住戶不得要求拆單。</li>
+          <li><strong>法律程序：</strong>逾期未繳者寄發存證信函並聲請支付命令或強制執行。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-num">02 / 11</div>
+  </div>
+
+  <!-- P3 · 公設管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">1. 社區公共設施使用管理辦法</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">一般使用點數與預約</div>
+        <div class="compare-before"><span class="row-tag"></span>閱覽室及多功能教室一般使用需辦理預約登記，且扣除點數。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">一般使用改為「去點數／免預約」</span>。住戶非包場時段入內免費、隨到隨用。開放時間 09:00–21:00。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">專屬包場規範</div>
+        <div class="compare-before"><span class="row-tag"></span>酌收場地費 500 元（媽媽教室另扣 10 點）。</div>
+        <div class="compare-after"><span class="row-tag"></span>酌收場地使用費 500 元（免扣點）。<span class="after-text">增設押金 2,000 元機制，張貼「住戶包場中」告示</span>以利管制，損害賠償優先由押金扣除。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">健身房使用限時</div>
+        <div class="compare-before"><span class="row-tag"></span>每次使用以 <del>40 分鐘</del> 為限。</div>
+        <div class="compare-after"><span class="row-tag"></span>每次使用以 <span class="after-text">1 小時</span> 為限。12 歲以上進場每人每小時扣 1 點。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">違規處置</div>
+        <div class="compare-before"><span class="row-tag"></span>勒令離開，停止使用權 1 週。</div>
+        <div class="compare-after"><span class="row-tag"></span>勸導仍不聽者，<span class="after-text">處以懲罰性違約金 2,000 元，並暫停使用所有公設 2～4 週</span>。（損壞賠償併入下期管理費繳納）</div>
+      </div>
+    </div>
+
+    <div class="page-num">03 / 11</div>
+  </div>
+
+  <!-- P4 · 財務收支管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">2. 財務收支管理辦法</div>
+    </div>
+
+    <div class="alert important">
+      <div class="alert-title">❗ 關鍵變更：增設懲罰性違約金與賠償金併單收繳條款</div>
+      <div class="alert-desc">將所有懲罰性違約金與賠償金，一律直接併入下一期管理費繳款單合併出帳，簡化行政並降低金流管理風險。</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">收繳機制（新增）</div>
+        <div class="compare-before"><span class="row-tag"></span><del>無此機制，以往多至櫃台付現。</del></div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">一律直接併入違約戶下一期管理費繳納通知單中合併收繳。</span>住戶不得要求拆單繳納；逾期未繳者，寄發存證信函並聲請支付命令或強制執行。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">排版校正</div>
+        <div class="compare-before"><span class="row-tag"></span>原辦法中出現兩個「第四章」重複之編號錯誤。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">修正編號</span>。依序重整校正為五至八章（經費保管、經費支出、財務報表、附則）。</div>
+      </div>
+    </div>
+
+    <div class="page-num">04 / 11</div>
+  </div>
+
+  <!-- P5 · 地下室停車場管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">3. 地下室停車場管理辦法（含切結書）</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">機械車位保養費</div>
+        <div class="compare-before"><span class="row-tag"></span>機械車位每月固定加收「機械車位專款專用」<del>100 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>依年度合約廠商價格由每機械車位<span class="after-text">平均分攤</span>，金額於合約生效前一個月公告（改為浮動分攤制，以符規約精神）。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">違規處罰標準（年度計次，每年 9/1 重置）</div>
+        <div class="compare-before"><span class="row-tag"></span>第二次 500 元、第三次 1,000 元及公告、第四次以上 2,000 元及公告。</div>
+        <div class="compare-after">
+          <span class="row-tag"></span>
+          <span class="after-text">統一裁罰標準：</span><br>
+          1️⃣ 第一次：開立勸導單。<br>
+          2️⃣ 第二次：<span class="after-text">懲罰性違約金 1,000 元並公告違規照片。</span><br>
+          3️⃣ 第三次：<span class="after-text">懲罰性違約金 2,000 元並公告。</span>
+        </div>
+      </div>
+    </div>
+   
+    <div class="page-num">05 / 11</div>
+  </div>
+
+  <!-- P6 · 住戶遷出遷入與房屋租賃（上） -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">4. 住戶遷出遷入與房屋租賃管理辦法（上）</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">房客資料（個資）</div>
+        <div class="compare-before"><span class="row-tag"></span>屋主應將<del>「租賃合約」影本</del>送管理中心備查。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">免除提交合約影本</span>，改填寫一頁式<span class="after-text">「住戶聯絡資訊申報表」</span>。符合個資法最小化收集原則。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">搬家押金與損壞賠償</div>
+        <div class="compare-before"><span class="row-tag"></span>須繳納搬家押金 3,000 元，若造成公共設施損壞由屋主支付（無押金優先扣抵與併單機制）。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">增訂押金優先扣抵與併單機制</span>。損壞賠償優先自 3,000 元押金中扣除，不足部分併入次期管理費收繳；搬運當日管理室裝設貨梯保護毯。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">房客違規催收</div>
+        <div class="compare-before"><span class="row-tag"></span>由屋主自房客押金扣除違約金並繳交予管委會。</div>
+        <div class="compare-after"><span class="row-tag"></span>房客違規處罰，<span class="after-text">直接併入該戶次期管理費合併出帳，屋主（房東）負連帶繳納義務</span>。避免管委會捲入租賃合約。</div>
+      </div>
+    </div>
+
+    <div class="page-num">06 / 11</div>
+  </div>
+
+  <!-- P7 · 住戶遷出遷入與房屋租賃（下） -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">4. 住戶遷出遷入與房屋租賃管理辦法（下）</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">APP 權限連動</div>
+        <div class="compare-before"><span class="row-tag"></span><del>無連動限制。</del></div>
+        <div class="compare-after"><span class="row-tag"></span>承租人遷入時<span class="after-text">必須完成個資申報登記</span>，管理中心始予開通社區智慧 APP。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">廣告牌面管制</div>
+        <div class="compare-before"><span class="row-tag"></span><del>無明確外牆廣告牌面限制。</del></div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">社區內及社區養護範圍內嚴禁任意張貼或懸掛廣告招租、銷售牌面。</span></div>
+      </div>
+    </div>
+
+    <div class="page-num">07 / 11</div>
+  </div>
+
+  <!-- P8 · 寵物飼養管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">5. 寵物飼養管理辦法</div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-title">🐶 修訂重點：化繁為簡，排除一事二罰</div>
+      <div class="alert-desc">刪除重複的細部低額處罰條款，改為統一於第三條罰則中裁處，字眼與其他辦法的「懲罰性違約金」對齊，並統一使用阿拉伯數字。</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">第三條第六款</div>
+        <div class="compare-before"><span class="row-tag"></span>…如若未清除 <del>罰戶 $500 元</del>。</div>
+        <div class="compare-after">
+          <span class="row-tag"></span>
+          <span class="after-text">（本款整項刪除）</span>
+          <div class="deleted-note">說明：避免與第三條主罰則之 1,000 元規定重複且低額，故予以刪除。</div>
+        </div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">第三條罰則</div>
+        <div class="compare-before"><span class="row-tag"></span>違反前各款規定… 處<del>罰款新臺幣壹仟元整</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>違反前各款規定… <span class="after-text">每次處以懲罰性違約金 1,000 元</span>。</div>
+      </div>
+    </div>
+
+    <div class="page-num">08 / 11</div>
+  </div>
+
+  <!-- P9 · 頂樓平台與曬被場管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">6. 頂樓平台與曬被場管理辦法</div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-title">☀️ 修訂重點：文字正名為違約金</div>
+      <div class="alert-desc">配合社區整體「去罰款化」原則，將「罰款」修改為民法關係的「懲罰性違約金」，並統一數值顯示格式。</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">第十四款</div>
+        <div class="compare-before"><span class="row-tag"></span>違反規定者，管理中心先口頭勸導，若屢勸不聽則公告照片、戶別，<del>罰款 3,000 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>違反規定者，管理中心先口頭勸導，若屢勸不聽則公告照片、戶別，<span class="after-text">處以懲罰性違約金 3,000 元</span>。</div>
+      </div>
+    </div>
+
+    <div class="page-num">09 / 11</div>
+  </div>
+
+  <!-- P10 · 環境整潔管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">7. 環境整潔管理辦法</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">寵物便溺處罰</div>
+        <div class="compare-before"><span class="row-tag"></span>寵物隨地大小便「未清除者」<del>罰款 500 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>寵物隨地大小便「未清除者」<span class="after-text">處以懲罰性違約金 1,000 元</span>（調高金額與寵物辦法對齊）。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">未依規定垃圾分類</div>
+        <div class="compare-before"><span class="row-tag"></span>拍照存證公布，並<del>罰款</del>（第二次 500 元、第三次 1,000 元、第四次以上 2,000 元）。</div>
+        <div class="compare-after"><span class="row-tag"></span>拍照存證公布，並<span class="after-text">處以懲罰性違約金（第二次 500 元、第三次 1,000 元、第四次以上 2,000 元）</span>。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">大型垃圾違規（30L 以上黑袋未分類）</div>
+        <div class="compare-before"><span class="row-tag"></span><del>罰款 2,000 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">處以懲罰性違約金 2,000 元</span>。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">堆置傢俱與吐檳榔汁（含錯字修正）</div>
+        <div class="compare-before"><span class="row-tag"></span>傢俱等「<del>任易</del>」堆置 1,000 元；吐「<del>捠榔</del>」汁 2,000 元。</div>
+        <div class="compare-after"><span class="row-tag"></span>傢俱等<span class="after-text">任意</span>堆置違約金 1,000 元並付清運費；吐<span class="after-text">檳榔</span>汁違約金 2,000 元並清除乾淨。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">室內公設吸菸條款</div>
+        <div class="compare-before"><span class="row-tag"></span>室內公設部分（如浴廁內）全面禁煙。</div>
+        <div class="compare-after">
+          <span class="row-tag"></span>
+          <span class="after-text">（本條整項刪除）</span>
+          <div class="deleted-note">說明：本社區已於共用部分全面禁菸，無須重複規定。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num">10 / 11</div>
+  </div>
+
+  <!-- P11 · 施工裝潢管理辦法 -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-category">管理辦法對照分析</div>
+      <div class="page-title">8. 施工裝潢管理辦法</div>
+    </div>
+
+    <div class="alert important">
+      <div class="alert-title">🚨 關鍵變更：施工吸菸重罰 5,000 元並擴大管制</div>
+      <div class="alert-desc">施工人員吸菸罰則由 500 元大幅調高至 5,000 元，室內施工現場吸菸亦在此限。</div>
+    </div>
+
+    <div class="compare-list">
+      <div class="compare-item">
+        <div class="compare-label">施工人員吸菸</div>
+        <div class="compare-before"><span class="row-tag"></span>在公共區域吸菸處 <del>500 元</del>/次。</div>
+        <div class="compare-after"><span class="row-tag"></span><span class="after-text">在社區內共用或專有部分（含室內施工場所）吸菸，每次處以懲罰性違約金 5,000 元。</span></div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">亂吐檳榔汁</div>
+        <div class="compare-before"><span class="row-tag"></span>菸蒂、垃圾隨意丟棄或亂吐檳榔汁 <del>1,000 元</del>/次。</div>
+        <div class="compare-after"><span class="row-tag"></span>亂丟垃圾處 1,000 元；<span class="after-text">亂吐檳榔汁處以懲罰性違約金 2,000 元並清除乾淨</span>（調高金額與環境辦法對齊）。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">施工人員乘坐客梯</div>
+        <div class="compare-before"><span class="row-tag"></span>乘坐客梯 <del>500 元</del>；搬運過程改搭客梯一次 <del>200 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>施工人員不得乘坐客梯，違反者<span class="after-text">每次處以懲罰性違約金 500 元</span>（取消 200 元不一致標準）。</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">裝潢廢料與環保室垃圾</div>
+        <div class="compare-before"><span class="row-tag"></span>泥作廢料未帶離每次 5,000 元；丟棄環保室一次 <del>500 元</del>。</div>
+        <div class="compare-after"><span class="row-tag"></span>泥作廢料未帶離<span class="after-text">違約金 5,000 元</span>；丟棄環保室<span class="after-text">每次違約金 1,000 元</span>（調高環保室罰金）。</div>
+      </div>
+    </div>
+
+    <div class="page-num">11 / 11</div>
+  </div>
+
+</div><!-- /.page-wrapper -->
+
+</body>
+</html>
